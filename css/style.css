@@ -185,7 +185,9 @@ main {
 }
 /* Start Home */
 .home {
+  position: relative;
   min-height: 100vh;
+  max-width: 100%;
   display: flex;
   justify-content: space-between;
   padding-bottom: var(--section-sep-padding);
@@ -196,11 +198,28 @@ main {
   text-align: cetner;
   align-content: center;
 }
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 250px;
+  }
+}
 
 .home h1 span.username {
   font-family: var(--tech-font);
   font-weight: 800;
   color: var(--primary-accent);
+  vertical-align: bottom;
+  position: relative;
+  white-space: nowrap;
+  display: inline-block;
+  overflow: hidden;
+  animation-name: typing;
+  animation-timing-function: steps(13, end);
+  animation-duration: 1.3s;
+  animation-fill-mode: forwards;
 }
 
 .home .img {
@@ -209,16 +228,34 @@ main {
   /* border-radius: ; */
   padding: calc(var(--content-groups-padding) + 40px);
 }
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 .home img {
-  position: relative;
-  top: -100px;
-  width: 600px;
+  background: linear-gradient(240deg, blue, cyan);
+  border-radius: 50%;
+  border: none;
+  outline: none;
+  position: absolute;
+  bottom: 100px;
+  right: 0px;
+  width: 900px;
   padding: var(--content-groups-padding);
   align-items: center;
   justify-content: center;
   align-content: center;
-  /* mask-image: radial-gradient(black, transparent); */
+  /* transition: 0.3s ease-in ; */
+  animation: 0.8s ease-in fade-in;
 }
+
 /* End Home */
 
 .about h2,
