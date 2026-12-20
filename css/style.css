@@ -176,10 +176,31 @@ header a.active {
   color: var(--secondary-accent);
 }
 
+@media (max-width: 767px) {
+  header {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--icon-spacing-padding);
+  }
+
+  header nav {
+    position: static;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--tiny-gaps);
+  }
+
+  header a {
+    font-size: 14px;
+    padding: 6px;
+  }
+}
+
 /*End Header */
 
 main {
-  padding: 10px var(--container-padding);
+  padding: 10px clamp(16px, 4vw, var(--container-padding));
   background-color: var(--main-background);
   /* padding: var(--component-spacing-padding); */
 }
@@ -187,46 +208,47 @@ main {
 .home {
   position: relative;
   min-height: 100vh;
-  max-width: 100%;
   display: flex;
-  justify-content: space-between;
-  padding-bottom: var(--section-sep-padding);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--content-groups-padding);
+  text-align: center;
+  padding: var(--section-spacing-padding) 0 var(--section-sep-padding);
 }
 
 .home h1 {
-  justify-content: center;
-  text-align: cetner;
-  align-content: center;
+  max-width: 100%;
+  font-size: clamp(1.75rem, 7vw, 3rem);
+  line-height: 1.25;
 }
+
+.home h1 span.username {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--tech-font);
+  font-weight: 800;
+  color: var(--primary-accent);
+  max-width: 100%;
+  font-size: 0.85em;
+  vertical-align: bottom;
+  animation: typing 1.3s steps(13, end) forwards;
+}
+
 @keyframes typing {
   from {
     width: 0;
   }
   to {
-    width: 250px;
+    width: 13ch;
   }
 }
 
-.home h1 span.username {
-  font-family: var(--tech-font);
-  font-weight: 800;
-  color: var(--primary-accent);
-  vertical-align: bottom;
-  position: relative;
-  white-space: nowrap;
-  display: inline-block;
-  overflow: hidden;
-  animation-name: typing;
-  animation-timing-function: steps(13, end);
-  animation-duration: 1.3s;
-  animation-fill-mode: forwards;
-}
-
 .home .img {
-  /* background-color: var(--secondary-accent); */
-  /* background: radial-gradient(circle, cyan 0%, blue 35%, transparent 70%); */
-  /* border-radius: ; */
-  padding: calc(var(--content-groups-padding) + 40px);
+  width: min(100%, 360px);
+  padding: 0;
 }
 
 @keyframes fade-in {
@@ -240,20 +262,32 @@ main {
 }
 
 .home img {
+  display: block;
+  width: 100%;
+  height: auto;
   background: linear-gradient(240deg, blue, cyan);
   border-radius: 50%;
-  border: none;
-  outline: none;
-  position: absolute;
-  bottom: 100px;
-  right: 0px;
-  width: 900px;
   padding: var(--content-groups-padding);
-  align-items: center;
-  justify-content: center;
-  align-content: center;
-  /* transition: 0.3s ease-in ; */
   animation: 0.8s ease-in fade-in;
+}
+
+@media (min-width: 768px) {
+  .home {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .home h1 {
+    flex: 1 1 48%;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+  }
+
+  .home .img {
+    flex: 1 1 52%;
+    width: auto;
+    max-width: 560px;
+  }
 }
 
 /* End Home */
